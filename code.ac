@@ -1,0 +1,30 @@
+#define jnz(A){*B} as Jamp as A? not zero to *B
+#define jz(A){*B} as Jamp as A? zero to *B
+#define jmp{*B} as Jamp to *B any way.
+#define lavel{*A} as Label A. use by jamp and some issue.
+#define loop(A){*B} as Jamp as A? not zero to *B. use by while and for.
+#define let{A} as A. use by variable and function.
+#define call{*A} as returnable Callable *A. use by function call.
+#define ret{A} as Return. use by function return.
+#define load{A B} as Load A from B. use by variable load.
+#define store{A B} as Store A from B. use by variable store.
+#define push{A} as Push A. use by push stack.
+#define pop as Pop. use by pop stack.
+#define top as Top. use by top stack.
+#define valiable{A} as Variable A. use by variable declare.
+#define address{A} as Address A. use by variable address.
+#define string{A} as String A. use by string declare.
+#define type(A){B} as Type A. value B. use by type declare.
+#define // as Comment. use by comment.
+
+//code start
+*function main
+	let{a} as 10
+	let{b} as 20
+	let{c} as 0
+	load{a address{A}}
+	load{b address{B}}
+	let{c} as a + b
+	call{print c}
+
+	ret 0
